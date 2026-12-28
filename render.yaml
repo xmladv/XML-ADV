@@ -1,0 +1,33 @@
+databases:
+  - name: central-juridica-db
+    databaseName: central_juridica
+    user: central_juridica
+    plan: basic-256mb
+    region: ohio
+
+services:
+  - type: web
+    name: central-juridica
+    runtime: node
+    plan: starter
+    region: ohio
+    buildCommand: npm install && npm run build
+    startCommand: npm run db:deploy && npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: central-juridica-db
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_URL
+        value: https://central-juridica.onrender.com
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

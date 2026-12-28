@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: central
+      POSTGRES_PASSWORD: troque-esta-senha-local
+      POSTGRES_DB: central_juridica
+    ports:
+      - "5432:5432"
+    volumes:
+      - central_pgdata:/var/lib/postgresql/data
+volumes:
+  central_pgdata:
